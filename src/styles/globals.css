@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Fonts ─────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
+
+/* ── CSS Variables ──────────────────────────────────────────── */
+:root {
+  /* Light mode — matches inspo image 1 (white cards, clean) */
+  --bg-page: #f4f2ef;
+  --bg-card: #ffffff;
+  --bg-card-hover: #fafaf8;
+  --bg-subtle: #f8f6f3;
+  --bg-overlay: rgba(255, 255, 255, 0.95);
+
+  --text-primary: #0f0f0f;
+  --text-secondary: #555555;
+  --text-muted: #999999;
+  --text-on-red: #ffffff;
+
+  --border: #e8e4de;
+  --border-strong: #d0ccc6;
+
+  --red: #e8302b;
+  --red-hover: #c41c1c;
+  --red-subtle: #fff1f0;
+  --red-muted: #fde8e7;
+
+  --gold: #c9961a;
+  --silver: #8a8a8a;
+  --bronze: #a0522d;
+
+  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --shadow-elevated: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+}
+
+.dark {
+  /* Dark mode — matches inspo image 3 (deep red-black, official F1 app) */
+  --bg-page: #120303;
+  --bg-card: #1e0505;
+  --bg-card-hover: #260606;
+  --bg-subtle: #160404;
+  --bg-overlay: rgba(18, 3, 3, 0.95);
+
+  --text-primary: #f5eeee;
+  --text-secondary: #c4aaaa;
+  --text-muted: #8a6a6a;
+  --text-on-red: #ffffff;
+
+  --border: #3a1212;
+  --border-strong: #5a2020;
+
+  --red: #e8302b;
+  --red-hover: #ff4842;
+  --red-subtle: rgba(232, 48, 43, 0.12);
+  --red-muted: rgba(232, 48, 43, 0.08);
+
+  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.4);
+  --shadow-card-hover: 0 4px 20px rgba(0, 0, 0, 0.5);
+  --shadow-elevated: 0 8px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* ── Base styles ────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ── Typography utilities ────────────────────────────────────── */
+.font-display {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+/* ── Card component ──────────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.card-interactive {
+  cursor: pointer;
+}
+
+.card-interactive:hover {
+  border-color: var(--border-strong);
+}
+
+/* ── F1 Red accent bar ──────────────────────────────────────── */
+.red-bar {
+  background: var(--red);
+}
+
+/* ── Tyre compound chips ─────────────────────────────────────── */
+.tyre-soft     { background: #fde8e7; color: #c41c1c; border: 1px solid #f5c0be; }
+.tyre-medium   { background: #fef9e7; color: #8a6500; border: 1px solid #f5e4a0; }
+.tyre-hard     { background: #f5f5f5; color: #333333; border: 1px solid #dddddd; }
+.tyre-inter    { background: #e8f5e9; color: #1b5e20; border: 1px solid #a5d6a7; }
+.tyre-wet      { background: #e3f2fd; color: #0d47a1; border: 1px solid #90caf9; }
+
+.dark .tyre-soft     { background: rgba(232,48,43,0.15); color: #ff8a80; border-color: rgba(232,48,43,0.3); }
+.dark .tyre-medium   { background: rgba(245,200,66,0.12); color: #ffe082; border-color: rgba(245,200,66,0.25); }
+.dark .tyre-hard     { background: rgba(255,255,255,0.07); color: #eeeeee; border-color: rgba(255,255,255,0.15); }
+.dark .tyre-inter    { background: rgba(76,175,80,0.12); color: #a5d6a7; border-color: rgba(76,175,80,0.25); }
+.dark .tyre-wet      { background: rgba(33,150,243,0.12); color: #90caf9; border-color: rgba(33,150,243,0.25); }
+
+/* ── Position medals ─────────────────────────────────────────── */
+.pos-1 { color: var(--gold); }
+.pos-2 { color: var(--silver); }
+.pos-3 { color: var(--bronze); }
+
+/* ── Glossary tooltip trigger ────────────────────────────────── */
+.glossary-term {
+  border-bottom: 1px dashed var(--red);
+  cursor: help;
+  color: inherit;
+}
+
+/* ── Scrollbar styling ───────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Loading skeleton ────────────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-subtle) 25%,
+    var(--bg-card-hover) 50%,
+    var(--bg-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Focus ring ──────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Print styles ────────────────────────────────────────────── */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; color: black; }
+}
+
+/* ── Animations ──────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Staggered children */
+.stagger-children > * { animation: fadeIn 0.3s ease-out forwards; opacity: 0; }
+.stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.3s; }
